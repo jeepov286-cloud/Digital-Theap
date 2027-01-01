@@ -4,7 +4,7 @@ import { Guest, GuestSide, RsvpStatus } from "@/types/theap";
 
 export async function GET(req: NextRequest) {
   const eventSlug = req.nextUrl.searchParams.get("eventSlug");
-  const db = readDb();
+  const db = await readDb();
   const guests = eventSlug
     ? db.guests.filter((g) => g.eventSlug === eventSlug)
     : db.guests;
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "eventSlug is required" }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDb();
     const now = new Date().toISOString();
     const created: Guest[] = [];
 
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Guest name or bulkLines required" }, { status: 400 });
     }
 
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ guests: created }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to add guest" }, { status: 400 });

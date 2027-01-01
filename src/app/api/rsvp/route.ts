@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const db = readDb();
+    const db = await readDb();
     let guest: Guest | undefined;
 
     if (body.guestToken) {
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       db.guests.unshift(guest);
     }
 
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ guest }, { status: 200 });
   } catch {
     return NextResponse.json({ error: "Failed to record RSVP" }, { status: 400 });

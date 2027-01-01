@@ -141,7 +141,7 @@ export interface TemplatePreset {
   category: EventCategoryId;
   theme: TemplateThemeId;
   accentColor: string;
-  styleTag: "Traditional" | "Modern" | "Royal" | "Minimal";
+  styleTag: "Traditional" | "Modern" | "Royal" | "Minimal" | "Premium";
   featuresEn: string[];
   featuresKm: string[];
   previewSlug: string;

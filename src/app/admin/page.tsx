@@ -9,7 +9,7 @@ export default async function AdminPage({
   searchParams: Promise<{ slug?: string; template?: string }>;
 }) {
   const query = await searchParams;
-  const db = readDb();
+  const db = await readDb();
 
   return (
     <AdminDashboard

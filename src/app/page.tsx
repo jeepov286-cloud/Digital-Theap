@@ -3,8 +3,8 @@ import { LandingClient } from "@/components/LandingClient";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const db = readDb();
+export default async function HomePage() {
+  const db = await readDb();
   return (
     <LandingClient
       events={db.events}

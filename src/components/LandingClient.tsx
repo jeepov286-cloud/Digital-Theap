@@ -512,6 +512,12 @@ export function LandingClient({
                     >
                       {linkedEvent?.monogram || tpl.code}
                     </div>
+                    {tpl.styleTag === "Premium" && (
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#2D2A26] px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-[#F1D79A] shadow-lg">
+                        <Crown className="h-3 w-3" />
+                        Premium
+                      </span>
+                    )}
                   </div>
 
                   <div className="p-5">

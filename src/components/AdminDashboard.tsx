@@ -21,8 +21,11 @@ import { CATEGORY_META, t } from "@/lib/i18n";
 import { LotusLogo } from "./KhmerMotifs";
 import { DigitalTheapCard } from "./DigitalTheapCard";
 import { QrCodeBox } from "./QrCodeBox";
+import { CreateInvitationModal } from "./admin/CreateInvitationModal";
+import { SendInvitationModal } from "./admin/SendInvitationModal";
 import {
   ArrowLeft,
+  Calendar,
   Check,
   CheckCircle2,
   Copy,
@@ -32,16 +35,17 @@ import {
   EyeOff,
   Gift,
   Globe,
-  LayoutDashboard,
   Lock,
   MessageSquareHeart,
   Palette,
+  Pencil,
   Plus,
   QrCode,
   Save,
   Search,
   Send,
   Settings,
+  Sparkles,
   Trash2,
   UserCheck,
   UserPlus,
@@ -49,7 +53,7 @@ import {
 } from "lucide-react";
 
 type AdminTab =
-  | "overview"
+  | "invitations"
   | "builder"
   | "guests"
   | "checkin"
@@ -95,7 +99,7 @@ export function AdminDashboard({
 
   const [selectedSlug, setSelectedSlug] = useState(defaultSlug);
   const [activeTab, setActiveTab] = useState<AdminTab>(
-    initialTemplateId ? "builder" : "overview"
+    initialSlug ? "builder" : "invitations"
   );
   const [toast, setToast] = useState<string | null>(null);
 
@@ -108,14 +112,11 @@ export function AdminDashboard({
   );
   const [savingEvent, setSavingEvent] = useState(false);
 
+  // Modals
   const [showNewModal, setShowNewModal] = useState(Boolean(initialTemplateId));
-  const [newTitleEn, setNewTitleEn] = useState("");
-  const [newTitleKm, setNewTitleKm] = useState("");
-  const [newTemplateId, setNewTemplateId] = useState(
-    initialTemplateId || templates[0]?.id || "tpl-t01"
-  );
-  const [creatingEvent, setCreatingEvent] = useState(false);
+  const [sendModalSlug, setSendModalSlug] = useState<string | null>(null);
 
+  // Guests state
   const [guestSearch, setGuestSearch] = useState("");
   const [guestRsvpFilter, setGuestRsvpFilter] = useState<RsvpStatus | "all">("all");
   const [newGuestName, setNewGuestName] = useState("");
@@ -125,6 +126,7 @@ export function AdminDashboard({
   const [bulkLines, setBulkLines] = useState("");
   const [qrModalGuest, setQrModalGuest] = useState<Guest | null>(null);
 
+  // Check-in state
   const [scanToken, setScanToken] = useState("");
   const [checkInFeedback, setCheckInFeedback] = useState<{
     ok: boolean;
@@ -132,12 +134,14 @@ export function AdminDashboard({
     guest?: Guest;
   } | null>(null);
 
+  // Gift state
   const [giftGuestName, setGiftGuestName] = useState("");
   const [giftAmount, setGiftAmount] = useState("");
   const [giftCurrency, setGiftCurrency] = useState<CurrencyCode>("USD");
   const [giftMethod, setGiftMethod] = useState<GiftMethod>("KHQR");
   const [giftNote, setGiftNote] = useState("");
 
+  // Settings saving
   const [savingSettings, setSavingSettings] = useState(false);
 
   const copy = t(lang);
@@ -153,6 +157,21 @@ export function AdminDashboard({
     if (found) setDraftEvent({ ...found });
   };
 
+  // Global Portal KPIs (matching screenshot)
+  const portalStats = useMemo(() => {
+    const respondedGuests = guests.filter((g) => g.rsvpStatus !== "pending");
+    const attendingPax = guests
+      .filter((g) => g.rsvpStatus === "attending")
+      .reduce((acc, g) => acc + (g.pax || 1), 0);
+    return {
+      totalInvitations: events.length,
+      totalRsvps: respondedGuests.length,
+      attendingGuests: attendingPax,
+      activeTemplates: templates.length,
+    };
+  }, [events.length, guests, templates.length]);
+
+  // Scoped event data
   const eventGuests = useMemo(
     () => guests.filter((g) => g.eventSlug === selectedSlug),
     [guests, selectedSlug]
@@ -204,40 +223,6 @@ export function AdminDashboard({
     });
   }, [eventGuests, guestRsvpFilter, guestSearch]);
 
-  const handleCreateEvent = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTitleEn.trim()) return;
-    setCreatingEvent(true);
-    try {
-      const tpl = templates.find((tItem) => tItem.id === newTemplateId) || templates[0];
-      const res = await fetch("/api/events", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          titleEn: newTitleEn.trim(),
-          titleKm: newTitleKm.trim() || newTitleEn.trim(),
-          category: tpl?.category || "wedding",
-          templateId: tpl?.id || "tpl-t01",
-          theme: tpl?.theme || "khmer-royal-gold",
-          accentColor: tpl?.accentColor || "#A67C2E",
-        }),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as { event: InvitationEvent };
-        setEvents((prev) => [data.event, ...prev]);
-        setSelectedSlug(data.event.slug);
-        setDraftEvent({ ...data.event });
-        setNewTitleEn("");
-        setNewTitleKm("");
-        setShowNewModal(false);
-        setActiveTab("builder");
-        showToast("Created new Digital Theap!");
-      }
-    } finally {
-      setCreatingEvent(false);
-    }
-  };
-
   const handleSaveEvent = async () => {
     if (!draftEvent) return;
     setSavingEvent(true);
@@ -262,7 +247,7 @@ export function AdminDashboard({
 
   const handleDeleteEvent = async (slug: string) => {
     if (events.length <= 1) {
-      showToast("Keep at least one event active.");
+      showToast("Keep at least one invitation active.");
       return;
     }
     const res = await fetch(`/api/events/${slug}`, { method: "DELETE" });
@@ -276,8 +261,14 @@ export function AdminDashboard({
         setSelectedSlug(next[0].slug);
         setDraftEvent({ ...next[0] });
       }
-      showToast("Event deleted.");
+      showToast(lang === "km" ? "បានលុបធៀបរួចរាល់" : "Invitation deleted.");
     }
+  };
+
+  const handleCopyEventLink = (slug: string) => {
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    navigator.clipboard?.writeText(`${origin}/invite/${slug}`);
+    showToast(lang === "km" ? "បានចម្លងតំណភ្ជាប់ធៀប!" : "Copied invitation link!");
   };
 
   const handleAddGuest = async (e: React.FormEvent) => {
@@ -499,98 +490,46 @@ export function AdminDashboard({
 
   return (
     <div className="min-h-screen bg-[#FAF7F1] text-[#2D2A26]">
+      {/* TOP BAR */}
       <header className="sticky top-0 z-30 border-b border-[#E8E2D8] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E2D8] px-3 py-1.5 text-xs font-bold text-[#2D2A26] hover:border-[#A67C2E]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#A67C2E]" />
-              {lang === "km" ? "គេហទំព័រ" : "Site"}
-            </Link>
-            <div className="flex items-center gap-2">
-              <LotusLogo className="h-8 w-8" />
-              <div>
-                <div className="text-sm font-extrabold text-[#2D2A26]">
-                  {copy.admin.title}
+            <Link href="/" className="flex items-center gap-2.5">
+              <LotusLogo className="h-9 w-9" />
+              <div className="leading-tight">
+                <div className="font-serif-display text-base font-bold text-[#2D2A26]">
+                  {settings.brandName}
                 </div>
-                <div className="text-[11px] text-[#6B6661]">{copy.admin.subtitle}</div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-[#A67C2E]">
+                  E-INVITATION
+                </div>
               </div>
-            </div>
+            </Link>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              value={selectedSlug}
-              onChange={(e) => handleSelectEvent(e.target.value)}
-              className="max-w-[230px] rounded-full border border-[#E6D5B3] bg-[#FAF6EE] px-3.5 py-1.5 text-xs font-bold text-[#2D2A26] outline-none"
-            >
-              {events.map((ev) => (
-                <option key={ev.slug} value={ev.slug}>
-                  {lang === "km" ? ev.titleKm : ev.titleEn}
-                </option>
-              ))}
-            </select>
-
-            <button
-              type="button"
-              onClick={() => setShowNewModal(true)}
-              className="gold-gradient-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              {lang === "km" ? "បង្កើតថ្មី" : "New Theap"}
-            </button>
-
+          <div className="flex items-center gap-2.5">
             <Link
-              href={`/invite/${selectedSlug}`}
-              target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E2D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#A67C2E] hover:border-[#A67C2E]"
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E2D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2D2A26] hover:border-[#A67C2E]"
             >
-              <ExternalLink className="h-3.5 w-3.5" />
-              {lang === "km" ? "បើកធៀប" : "View Card"}
+              <ArrowLeft className="h-3.5 w-3.5 text-[#A67C2E]" />
+              {lang === "km" ? "ទំព័រដើម" : "Public Site"}
             </Link>
 
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "km" : "en")}
-              className="inline-flex items-center gap-1 rounded-full border border-[#E8E2D8] bg-white px-3 py-1.5 text-xs font-bold"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E2D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2D2A26] hover:border-[#A67C2E]"
             >
               <Globe className="h-3.5 w-3.5 text-[#A67C2E]" />
-              {lang === "en" ? "ខ្មែរ" : "EN"}
+              {lang === "en" ? "ខ្មែរ (KM)" : "English (EN)"}
             </button>
-          </div>
-        </div>
 
-        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-2 sm:px-6 lg:px-8">
-          {(
-            [
-              { id: "overview", icon: LayoutDashboard, label: copy.admin.tabs.overview },
-              { id: "builder", icon: Palette, label: copy.admin.tabs.builder },
-              { id: "guests", icon: Users, label: copy.admin.tabs.guests },
-              { id: "checkin", icon: QrCode, label: copy.admin.tabs.checkin },
-              { id: "gifts", icon: Gift, label: copy.admin.tabs.gifts },
-              { id: "wishes", icon: Settings, label: copy.admin.tabs.wishes },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
-                  active
-                    ? "bg-[#A67C2E] text-white"
-                    : "text-[#6B6661] hover:bg-[#F5EFE6] hover:text-[#2D2A26]"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {tab.label}
-              </button>
-            );
-          })}
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#E8E2D8] bg-[#FAF6EE] px-3.5 py-1.5 text-xs font-bold text-[#2D2A26] sm:inline-flex">
+              <Settings className="h-3.5 w-3.5 text-[#A67C2E]" />
+              Admin Portal
+            </span>
+          </div>
         </div>
       </header>
 
@@ -600,110 +539,264 @@ export function AdminDashboard({
         </div>
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {activeTab === "overview" && selectedEvent && (
-          <div className="space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5">
-                <div className="text-xs font-bold text-[#6B6661]">
-                  {lang === "km" ? "ភ្ញៀវសរុប" : "Invited Guests"}
-                </div>
-                <div className="mt-2 text-3xl font-extrabold text-[#2D2A26]">
-                  {stats.totalGuests}
-                </div>
-                <div className="mt-1 text-xs text-[#A67C2E]">
-                  {stats.attendingCount} confirmed ({stats.totalPax} pax)
-                </div>
-              </div>
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* PORTAL HERO HEADER */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h1 className="font-serif-display text-3xl font-bold tracking-tight text-[#2D2A26] sm:text-4xl">
+              {copy.admin.title}
+            </h1>
+            <p className="mt-1 text-sm text-[#6B6661]">{copy.admin.subtitle}</p>
+          </div>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5">
-                <div className="text-xs font-bold text-[#6B6661]">
-                  {lang === "km" ? "ស្កេន QR ចូលរួម" : "Checked-In Guests"}
-                </div>
-                <div className="mt-2 text-3xl font-extrabold text-emerald-700">
-                  {stats.checkedInCount}
-                </div>
-                <div className="mt-1 text-xs text-[#6B6661]">
-                  of {stats.totalGuests} registered passes
-                </div>
-              </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSendModalSlug(selectedSlug)}
+              className="inline-flex items-center gap-2 rounded-full border border-[#A67C2E]/40 bg-white px-5 py-2.5 text-xs font-bold text-[#2D2A26] shadow-xs transition-colors hover:border-[#A67C2E] hover:bg-[#FAF6EE]"
+            >
+              <Send className="h-3.5 w-3.5 text-[#A67C2E]" />
+              {copy.admin.sendToGuest}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowNewModal(true)}
+              className="gold-gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02]"
+            >
+              <Plus className="h-4 w-4" />
+              {copy.admin.createBtn}
+            </button>
+          </div>
+        </div>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5">
-                <div className="text-xs font-bold text-[#6B6661]">
-                  {lang === "km" ? "ចំណងដៃសរុប (USD)" : "Gifts Received (USD)"}
-                </div>
-                <div className="mt-2 text-3xl font-extrabold text-[#A67C2E]">
-                  ${stats.totalUsd.toLocaleString()}
-                </div>
-                <div className="mt-1 text-xs text-[#6B6661]">
-                  + {stats.totalKhr.toLocaleString()} ៛ KHR
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5">
-                <div className="text-xs font-bold text-[#6B6661]">
-                  {lang === "km" ? "សារជូនពរ" : "Guest Blessings"}
-                </div>
-                <div className="mt-2 text-3xl font-extrabold text-[#2D2A26]">
-                  {eventWishes.length}
-                </div>
-                <div className="mt-1 text-xs text-[#6B6661]">
-                  {selectedEvent.published ? "Status: Published" : "Status: Draft"}
-                </div>
-              </div>
+        {/* 4 GLOBAL KPI CARDS */}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-2xs">
+            <div className="text-xs font-medium text-[#6B6661]">
+              {copy.admin.totalInvitations}
             </div>
+            <div className="mt-2 text-2xl font-extrabold text-[#2D2A26]">
+              {portalStats.totalInvitations}
+            </div>
+          </div>
 
-            <div className="rounded-3xl border border-[#E8E2D8] bg-white p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="rounded-full bg-[#FAF6EE] px-3 py-1 text-[11px] font-bold text-[#A67C2E]">
-                    {CATEGORY_META[selectedEvent.category].nameEn}
-                  </span>
-                  <h2 className="mt-2 text-xl font-extrabold text-[#2D2A26]">
-                    {lang === "km" ? selectedEvent.titleKm : selectedEvent.titleEn}
-                  </h2>
-                  <p className="text-xs text-[#6B6661]">
-                    /invite/{selectedEvent.slug} •{" "}
-                    {lang === "km"
-                      ? selectedEvent.venueNameKm
-                      : selectedEvent.venueNameEn}
-                  </p>
-                </div>
+          <div className="rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-2xs">
+            <div className="text-xs font-medium text-[#6B6661]">
+              {copy.admin.totalRsvps}
+            </div>
+            <div className="mt-2 text-2xl font-extrabold text-[#2D2A26]">
+              {portalStats.totalRsvps}
+            </div>
+          </div>
 
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("builder")}
-                    className="gold-gradient-btn rounded-full px-4 py-2 text-xs font-bold text-white"
-                  >
-                    Edit Card Content
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("guests")}
-                    className="rounded-full border border-[#E8E2D8] bg-[#FAF6EE] px-4 py-2 text-xs font-bold text-[#2D2A26]"
-                  >
-                    Manage Guests & Links
-                  </button>
-                  {events.length > 1 && (
+          <div className="rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-2xs">
+            <div className="text-xs font-medium text-[#6B6661]">
+              {copy.admin.attendingGuests}
+            </div>
+            <div className="mt-2 text-2xl font-extrabold text-[#A67C2E]">
+              {portalStats.attendingGuests}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-2xs">
+            <div className="text-xs font-medium text-[#6B6661]">
+              {copy.admin.activeTemplates}
+            </div>
+            <div className="mt-2 text-2xl font-extrabold text-[#2D2A26]">
+              {portalStats.activeTemplates}
+            </div>
+          </div>
+        </div>
+
+        {/* NAVIGATION PILLS + ACTIVE EVENT SELECTOR */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                {
+                  id: "invitations",
+                  icon: Sparkles,
+                  label: `${copy.admin.tabs.invitations} (${events.length})`,
+                },
+                {
+                  id: "guests",
+                  icon: Users,
+                  label: `${copy.admin.tabs.guests} (${guests.length})`,
+                },
+                {
+                  id: "builder",
+                  icon: Palette,
+                  label: copy.admin.tabs.builder,
+                },
+                {
+                  id: "checkin",
+                  icon: QrCode,
+                  label: copy.admin.tabs.checkin,
+                },
+                {
+                  id: "gifts",
+                  icon: Gift,
+                  label: copy.admin.tabs.gifts,
+                },
+                {
+                  id: "wishes",
+                  icon: Settings,
+                  label: copy.admin.tabs.wishes,
+                },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
+                    active
+                      ? "bg-[#2D2A26] text-white shadow-xs"
+                      : "border border-[#E8E2D8] bg-white text-[#6B6661] hover:border-[#A67C2E] hover:text-[#2D2A26]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeTab !== "invitations" && (
+            <select
+              value={selectedSlug}
+              onChange={(e) => handleSelectEvent(e.target.value)}
+              className="max-w-[260px] rounded-full border border-[#E6D5B3] bg-white px-4 py-2 text-xs font-bold text-[#2D2A26] outline-none"
+            >
+              {events.map((ev) => (
+                <option key={ev.slug} value={ev.slug}>
+                  {lang === "km" ? ev.titleKm : ev.titleEn}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* TAB 1: INVITATIONS GRID (DEFAULT VIEW MATCHING REFERENCE) */}
+        {activeTab === "invitations" && (
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {events.map((ev) => {
+              const evGuestCount = guests.filter((g) => g.eventSlug === ev.slug).length;
+              const dateOnly = ev.eventDateISO.split("T")[0];
+              return (
+                <div
+                  key={ev.id}
+                  className="flex flex-col justify-between rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-2xs transition-all hover:border-[#A67C2E]/60 hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#A67C2E]">
+                        {CATEGORY_META[ev.category]?.nameEn || ev.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B6661]">
+                        <Calendar className="h-3.5 w-3.5 text-[#A67C2E]" />
+                        {dateOnly}
+                      </span>
+                    </div>
+
+                    <h2 className="mt-2 text-lg font-extrabold text-[#2D2A26]">
+                      {lang === "km" ? ev.titleKm : ev.titleEn}
+                    </h2>
+                    <p className="mt-1 text-xs text-[#6B6661]">
+                      {lang === "km" ? ev.venueNameKm : ev.venueNameEn} ·{" "}
+                      <span className="font-mono text-[#A67C2E]">/invite/{ev.slug}</span>
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="rounded-full bg-[#FAF6EE] px-2.5 py-0.5 font-semibold text-[#A67C2E]">
+                        {evGuestCount} {lang === "km" ? "ភ្ញៀវ" : "guests"}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-semibold ${
+                          ev.published
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-50 text-amber-700"
+                        }`}
+                      >
+                        {ev.published
+                          ? lang === "km"
+                            ? "បានផ្សាយ"
+                            : "Published"
+                          : lang === "km"
+                            ? "ព្រាង"
+                            : "Draft"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Card Actions Bar */}
+                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#F3EFE8] pt-4">
+                    <Link
+                      href={`/invite/${ev.slug}`}
+                      target="_blank"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F5EFE6] px-3 py-2 text-xs font-bold text-[#2D2A26] transition-colors hover:bg-[#EBE0CF]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {lang === "km" ? "បើកមើល" : "Open"}
+                    </Link>
+
                     <button
                       type="button"
-                      onClick={() => handleDeleteEvent(selectedEvent.slug)}
-                      className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
+                      onClick={() => handleCopyEventLink(ev.slug)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2 text-xs font-bold text-[#2D2A26] hover:border-[#A67C2E]"
                     >
-                      Delete Event
+                      <Copy className="h-3.5 w-3.5 text-[#6B6661]" />
+                      {lang === "km" ? "ចម្លង" : "Copy Link"}
                     </button>
-                  )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleSelectEvent(ev.slug);
+                        setSendModalSlug(ev.slug);
+                      }}
+                      className="gold-gradient-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white shadow-2xs"
+                      title="Send personalized invitation to someone"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                      {lang === "km" ? "ផ្ញើជូនភ្ញៀវ" : "Send"}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleSelectEvent(ev.slug);
+                        setActiveTab("builder");
+                      }}
+                      className="rounded-xl border border-[#E8E2D8] bg-white p-2 text-[#2D2A26] hover:border-[#A67C2E]"
+                      title="Edit Card"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteEvent(ev.slug)}
+                      className="rounded-xl border border-[#E8E2D8] bg-white p-2 text-red-500 hover:bg-red-50"
+                      title="Delete Invitation"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         )}
 
+        {/* TAB 2: CARD BUILDER WITH SIDE-BY-SIDE LIVE PREVIEW */}
         {activeTab === "builder" && draftEvent && (
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
-              <div className="flex items-center justify-between rounded-3xl border border-[#E8E2D8] bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#E8E2D8] bg-white p-5">
                 <div>
                   <h2 className="text-base font-extrabold text-[#2D2A26]">
                     {lang === "km"
@@ -714,18 +807,28 @@ export function AdminDashboard({
                     Changes update the live mobile preview immediately. Click Save to persist.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleSaveEvent}
-                  disabled={savingEvent}
-                  className="gold-gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  {savingEvent ? "Saving..." : "Save Changes"}
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSendModalSlug(draftEvent.slug)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E2D8] bg-[#FAF6EE] px-4 py-2 text-xs font-bold text-[#A67C2E]"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    {lang === "km" ? "ផ្ញើជូនភ្ញៀវ" : "Send"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSaveEvent}
+                    disabled={savingEvent}
+                    className="gold-gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-sm disabled:opacity-60"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    {savingEvent ? "Saving..." : "Save Changes"}
+                  </button>
+                </div>
               </div>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5 space-y-4">
+              <div className="space-y-4 rounded-3xl border border-[#E8E2D8] bg-white p-5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#A67C2E]">
                   1. Theme, Category & Branding
                 </h3>
@@ -821,7 +924,7 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5 space-y-3">
+              <div className="space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#A67C2E]">
                   2. Bilingual Invitation Details (KM & EN)
                 </h3>
@@ -960,7 +1063,7 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5 space-y-3">
+              <div className="space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#A67C2E]">
                   3. Date, Venue, Media & KHQR
                 </h3>
@@ -1079,7 +1182,7 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5 space-y-3">
+              <div className="space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#A67C2E]">
                     4. Ceremony Schedule Timeline
@@ -1165,7 +1268,7 @@ export function AdminDashboard({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="sticky top-28 mx-auto w-full max-w-[390px] rounded-[40px] border-[8px] border-[#2D2A26] bg-white shadow-2xl overflow-hidden h-[720px]">
+              <div className="sticky top-24 mx-auto h-[720px] w-full max-w-[390px] overflow-hidden rounded-[40px] border-[8px] border-[#2D2A26] bg-white shadow-2xl">
                 <DigitalTheapCard
                   event={draftEvent}
                   initialWishes={eventWishes}
@@ -1176,12 +1279,36 @@ export function AdminDashboard({
           </div>
         )}
 
+        {/* TAB 3: SEND & GUESTS */}
         {activeTab === "guests" && (
-          <div className="space-y-6">
+          <div className="mt-6 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#E6D5B3] bg-white p-5">
+              <div>
+                <h2 className="text-base font-extrabold text-[#2D2A26]">
+                  {lang === "km"
+                    ? "ផ្ញើធៀបជូនអ្នកណាម្នាក់ & គ្រប់គ្រងភ្ញៀវ"
+                    : "Send Personalized Invitations & Manage RSVPs"}
+                </h2>
+                <p className="text-xs text-[#6B6661]">
+                  {lang === "km"
+                    ? "បង្កើតតំណភ្ជាប់ផ្ទាល់ខ្លួន និងសារជូនពរសម្រាប់ផ្ញើតាម Telegram / WhatsApp។"
+                    : "Generate personalized recipient links, QR passes, and formatted messages."}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSendModalSlug(selectedSlug)}
+                className="gold-gradient-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-sm"
+              >
+                <Send className="h-3.5 w-3.5" />
+                {copy.admin.sendToGuest}
+              </button>
+            </div>
+
             <div className="grid gap-6 lg:grid-cols-2">
               <form
                 onSubmit={handleAddGuest}
-                className="rounded-3xl border border-[#E8E2D8] bg-white p-5 space-y-3"
+                className="space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-5"
               >
                 <div className="flex items-center gap-2 text-sm font-extrabold text-[#2D2A26]">
                   <UserPlus className="h-4 w-4 text-[#A67C2E]" />
@@ -1230,7 +1357,7 @@ export function AdminDashboard({
                 </button>
               </form>
 
-              <div className="rounded-3xl border border-[#E8E2D8] bg-white p-5 space-y-3">
+              <div className="space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-5">
                 <div className="flex items-center justify-between">
                   <div className="text-sm font-extrabold text-[#2D2A26]">
                     {lang === "km"
@@ -1405,8 +1532,9 @@ export function AdminDashboard({
           </div>
         )}
 
+        {/* TAB 4: QR CHECK-IN */}
         {activeTab === "checkin" && (
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <div className="rounded-3xl border border-[#E8E2D8] bg-white p-6 lg:col-span-5">
               <div className="flex items-center gap-2 text-base font-extrabold text-[#2D2A26]">
                 <QrCode className="h-5 w-5 text-[#A67C2E]" />
@@ -1430,7 +1558,7 @@ export function AdminDashboard({
                   value={scanToken}
                   onChange={(e) => setScanToken(e.target.value)}
                   placeholder="Enter QR Token (e.g. THEAP-PC-BR02)"
-                  className="flex-1 rounded-xl border border-[#E8E2D8] px-3.5 py-2.5 text-xs font-mono uppercase outline-none focus:border-[#A67C2E]"
+                  className="flex-1 rounded-xl border border-[#E8E2D8] px-3.5 py-2.5 font-mono text-xs uppercase outline-none focus:border-[#A67C2E]"
                 />
                 <button
                   type="submit"
@@ -1501,11 +1629,12 @@ export function AdminDashboard({
           </div>
         )}
 
+        {/* TAB 5: GIFTS */}
         {activeTab === "gifts" && (
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <form
               onSubmit={handleAddGift}
-              className="rounded-3xl border border-[#E8E2D8] bg-white p-6 space-y-3 lg:col-span-4 h-fit"
+              className="h-fit space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-6 lg:col-span-4"
             >
               <div className="flex items-center gap-2 text-sm font-extrabold text-[#2D2A26]">
                 <Gift className="h-4 w-4 text-[#A67C2E]" />
@@ -1636,8 +1765,9 @@ export function AdminDashboard({
           </div>
         )}
 
+        {/* TAB 6: WISHES & SETTINGS */}
         {activeTab === "wishes" && (
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <div className="rounded-3xl border border-[#E8E2D8] bg-white p-6 lg:col-span-6">
               <div className="flex items-center gap-2 text-sm font-extrabold text-[#2D2A26]">
                 <MessageSquareHeart className="h-4 w-4 text-[#A67C2E]" />
@@ -1682,7 +1812,7 @@ export function AdminDashboard({
 
             <form
               onSubmit={handleSaveSettings}
-              className="rounded-3xl border border-[#E8E2D8] bg-white p-6 space-y-3 lg:col-span-6"
+              className="space-y-3 rounded-3xl border border-[#E8E2D8] bg-white p-6 lg:col-span-6"
             >
               <div className="flex items-center gap-2 text-sm font-extrabold text-[#2D2A26]">
                 <Settings className="h-4 w-4 text-[#A67C2E]" />
@@ -1769,76 +1899,46 @@ export function AdminDashboard({
         )}
       </main>
 
+      {/* CREATE INVITATION MODAL */}
       {showNewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form
-            onSubmit={handleCreateEvent}
-            className="w-full max-w-md rounded-3xl border border-[#E8E2D8] bg-white p-6 shadow-2xl space-y-4"
-          >
-            <h2 className="text-lg font-extrabold text-[#2D2A26]">
-              {lang === "km" ? "បង្កើតធៀបឌីជីថលថ្មី" : "Create New Digital Theap"}
-            </h2>
-            <div>
-              <label className="text-xs font-bold text-[#6B6661]">
-                Select Template Preset
-              </label>
-              <select
-                value={newTemplateId}
-                onChange={(e) => setNewTemplateId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E8E2D8] px-3 py-2.5 text-xs"
-              >
-                {templates.map((tpl) => (
-                  <option key={tpl.id} value={tpl.id}>
-                    {tpl.code} — {tpl.nameEn} ({tpl.nameKm})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#6B6661]">
-                Event Title (English)
-              </label>
-              <input
-                type="text"
-                required
-                value={newTitleEn}
-                onChange={(e) => setNewTitleEn(e.target.value)}
-                placeholder="e.g. Sokha & Bopha Wedding"
-                className="mt-1 w-full rounded-xl border border-[#E8E2D8] px-3 py-2.5 text-xs"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#6B6661]">
-                Event Title (Khmer)
-              </label>
-              <input
-                type="text"
-                value={newTitleKm}
-                onChange={(e) => setNewTitleKm(e.target.value)}
-                placeholder="ឧ. មង្គលការ សុខា & បុប្ផា"
-                className="mt-1 w-full rounded-xl border border-[#E8E2D8] px-3 py-2.5 text-xs"
-              />
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowNewModal(false)}
-                className="rounded-full border border-[#E8E2D8] px-4 py-2 text-xs font-bold text-[#6B6661]"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={creatingEvent}
-                className="gold-gradient-btn rounded-full px-5 py-2 text-xs font-bold text-white"
-              >
-                {creatingEvent ? "Creating..." : "Create & Customize"}
-              </button>
-            </div>
-          </form>
-        </div>
+        <CreateInvitationModal
+          lang={lang}
+          templates={templates}
+          initialTemplateId={initialTemplateId}
+          onClose={() => setShowNewModal(false)}
+          onCreated={(created, nextAction) => {
+            setEvents((prev) => [created, ...prev]);
+            setSelectedSlug(created.slug);
+            setDraftEvent({ ...created });
+            setShowNewModal(false);
+            showToast(
+              lang === "km" ? "បានបង្កើតធៀបថ្មីដោយជោគជ័យ!" : "Created new Digital Theap!"
+            );
+            if (nextAction === "send") {
+              setSendModalSlug(created.slug);
+            } else if (nextAction === "builder") {
+              setActiveTab("builder");
+            }
+          }}
+        />
       )}
 
+      {/* SEND INVITATION TO SOMEONE MODAL */}
+      {sendModalSlug && (
+        <SendInvitationModal
+          lang={lang}
+          events={events}
+          initialEventSlug={sendModalSlug}
+          recentGuests={guests}
+          onClose={() => setSendModalSlug(null)}
+          onGuestCreated={(guest) => {
+            setGuests((prev) => [guest, ...prev]);
+          }}
+          onToast={showToast}
+        />
+      )}
+
+      {/* QR PASS MODAL */}
       {qrModalGuest && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"

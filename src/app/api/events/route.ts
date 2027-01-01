@@ -3,7 +3,7 @@ import { readDb, slugify, uid, writeDb } from "@/lib/store";
 import { InvitationEvent } from "@/types/theap";
 
 export async function GET() {
-  const db = readDb();
+  const db = await readDb();
   return NextResponse.json({
     events: db.events,
     templates: db.templates,
@@ -14,7 +14,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as Partial<InvitationEvent>;
-    const db = readDb();
+    const db = await readDb();
 
     const baseSlug = slugify(body.slug || body.titleEn || "new-theap");
     let finalSlug = baseSlug;
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     };
 
     db.events.unshift(newEvent);
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ event: newEvent }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
