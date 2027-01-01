@@ -7,7 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const db = readDb();
+  const db = await readDb();
   const event = db.events.find((e) => e.slug === slug);
   if (!event) {
     return NextResponse.json({ error: "Event not found" }, { status: 404 });
@@ -23,7 +23,7 @@ export async function PATCH(
   try {
     const { slug } = await params;
     const body = (await req.json()) as Partial<InvitationEvent>;
-    const db = readDb();
+    const db = await readDb();
     const idx = db.events.findIndex((e) => e.slug === slug);
     if (idx === -1) {
       return NextResponse.json({ error: "Event not found" }, { status: 404 });
@@ -37,7 +37,7 @@ export async function PATCH(
       updatedAt: new Date().toISOString(),
     };
     db.events[idx] = updated;
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ event: updated });
   } catch {
     return NextResponse.json({ error: "Failed to update event" }, { status: 400 });
@@ -49,7 +49,7 @@ export async function DELETE(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const db = readDb();
+  const db = await readDb();
   const exists = db.events.some((e) => e.slug === slug);
   if (!exists) {
     return NextResponse.json({ error: "Event not found" }, { status: 404 });
@@ -58,6 +58,6 @@ export async function DELETE(
   db.guests = db.guests.filter((g) => g.eventSlug !== slug);
   db.wishes = db.wishes.filter((w) => w.eventSlug !== slug);
   db.gifts = db.gifts.filter((g) => g.eventSlug !== slug);
-  writeDb(db);
+  await writeDb(db);
   return NextResponse.json({ ok: true });
 }

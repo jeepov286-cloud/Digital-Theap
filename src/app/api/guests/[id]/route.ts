@@ -9,7 +9,7 @@ export async function PATCH(
   try {
     const { id } = await params;
     const body = (await req.json()) as Partial<Guest>;
-    const db = readDb();
+    const db = await readDb();
     const idx = db.guests.findIndex((g) => g.id === id);
     if (idx === -1) {
       return NextResponse.json({ error: "Guest not found" }, { status: 404 });
@@ -21,7 +21,7 @@ export async function PATCH(
       id: existing.id,
       qrToken: existing.qrToken,
     };
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ guest: db.guests[idx] });
   } catch {
     return NextResponse.json({ error: "Failed to update guest" }, { status: 400 });
@@ -33,12 +33,12 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const db = readDb();
+  const db = await readDb();
   const next = db.guests.filter((g) => g.id !== id);
   if (next.length === db.guests.length) {
     return NextResponse.json({ error: "Guest not found" }, { status: 404 });
   }
   db.guests = next;
-  writeDb(db);
+  await writeDb(db);
   return NextResponse.json({ ok: true });
 }

@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ guest });
   } catch {
     return NextResponse.json({ error: "Check-in failed" }, { status: 400 });
