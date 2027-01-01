@@ -10,108 +10,292 @@ export function LotusLogo({ className = "w-9 h-9" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
+      <circle cx="32" cy="32" r="29" stroke="url(#lotusGold)" strokeWidth="1.2" strokeOpacity="0.35" strokeDasharray="3 3" />
       <path
-        d="M32 6C35 14 39 20 39 28C39 34 35.8 39 32 41C28.2 39 25 34 25 28C25 20 29 14 32 6Z"
+        d="M32 5C35.5 13.5 40 20 40 28.5C40 35 36.2 40 32 42.5C27.8 40 24 35 24 28.5C24 20 28.5 13.5 32 5Z"
         fill="url(#lotusGold)"
       />
       <path
-        d="M32 41C26 39 19 34 15 24C21 24 26 27 29 33"
+        d="M32 42.5C25 40 17.5 34.5 13 23.5C20 23.5 25.5 27 29 33.5"
         stroke="url(#lotusGold)"
-        strokeWidth="2.5"
+        strokeWidth="2.4"
         strokeLinecap="round"
-        fill="rgba(166,124,46,0.18)"
+        fill="rgba(212,175,90,0.22)"
       />
       <path
-        d="M32 41C38 39 45 34 49 24C43 24 38 27 35 33"
+        d="M32 42.5C39 40 46.5 34.5 51 23.5C44 23.5 38.5 27 35 33.5"
         stroke="url(#lotusGold)"
-        strokeWidth="2.5"
+        strokeWidth="2.4"
         strokeLinecap="round"
-        fill="rgba(166,124,46,0.18)"
+        fill="rgba(212,175,90,0.22)"
       />
       <path
-        d="M10 38C18 38 24 42 32 47C40 42 46 38 54 38C49 48 40 53 32 54C24 53 15 48 10 38Z"
+        d="M9 38.5C17.5 38.5 24 42.5 32 48C40 42.5 46.5 38.5 55 38.5C49.5 49 40.5 54 32 55C23.5 54 14.5 49 9 38.5Z"
         fill="url(#lotusGold)"
-        fillOpacity="0.88"
+        fillOpacity="0.92"
       />
-      <circle cx="32" cy="57" r="2.2" fill="#A67C2E" />
+      <circle cx="32" cy="58.5" r="2.2" fill="#C99A3C" />
       <defs>
         <linearGradient
           id="lotusGold"
-          x1="10"
-          y1="6"
-          x2="54"
-          y2="56"
+          x1="9"
+          y1="5"
+          x2="55"
+          y2="58"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#D4AF5A" />
-          <stop offset="0.5" stopColor="#A67C2E" />
-          <stop offset="1" stopColor="#7C5819" />
+          <stop stopColor="#F0CE7B" />
+          <stop offset="0.5" stopColor="#B8862D" />
+          <stop offset="1" stopColor="#7C5616" />
         </linearGradient>
       </defs>
     </svg>
   );
 }
 
-export function KbachDivider({
-  color = "#A67C2E",
-  className = "w-48 h-6 mx-auto",
+/** Intricate Traditional Khmer Kbach Phni Tes Corner Ornament */
+export function KbachCorner({
+  color = "#B8862D",
+  secondaryColor = "#7A1C28",
+  className = "w-16 h-16",
 }: {
   color?: string;
+  secondaryColor?: string;
   className?: string;
 }) {
   return (
     <svg
-      viewBox="0 0 240 28"
+      viewBox="0 0 96 96"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
+      {/* Outer double border */}
+      <path d="M4 88V8C4 5.8 5.8 4 8 4H88" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M10 74V14C10 11.8 11.8 10 14 10H74" stroke={color} strokeWidth="1.2" strokeOpacity="0.7" />
+      {/* Corner Lotus Bud */}
       <path
-        d="M12 14H92M148 14H228"
-        stroke={color}
-        strokeWidth="1.2"
-        strokeOpacity="0.55"
-      />
-      <path
-        d="M120 3C124 8 128 11 134 14C128 17 124 20 120 25C116 20 112 17 106 14C112 11 116 8 120 3Z"
-        fill={color}
+        d="M12 12C22 12 29 17 31 24C24 24 19 20 12 12Z"
+        fill={secondaryColor}
         fillOpacity="0.22"
         stroke={color}
-        strokeWidth="1.4"
+        strokeWidth="1.5"
       />
-      <circle cx="120" cy="14" r="2.5" fill={color} />
-      <circle cx="98" cy="14" r="1.8" fill={color} fillOpacity="0.7" />
-      <circle cx="142" cy="14" r="1.8" fill={color} fillOpacity="0.7" />
+      <path
+        d="M12 12C12 22 17 29 24 31C24 24 20 19 12 12Z"
+        fill={color}
+        fillOpacity="0.28"
+        stroke={color}
+        strokeWidth="1.5"
+      />
+      {/* Khmer Flame Scrollwork (Kbach Angor curls) */}
+      <path
+        d="M28 10C36 10 40 16 36 22C33 26 28 24 30 19C31.5 16 35 16 36 18"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M42 10C52 10 56 17 51 22C47 25 43 22 46 18"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M58 10C65 10 70 14 72 18"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10 28C10 36 16 40 22 36C26 33 24 28 19 30C16 31.5 16 35 18 36"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10 42C10 52 17 56 22 51C25 47 22 43 18 46"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10 58C10 65 14 70 18 72"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      {/* Pearl Dots */}
+      <circle cx="15" cy="15" r="2.6" fill={color} />
+      <circle cx="26" cy="26" r="2" fill={secondaryColor} fillOpacity="0.75" />
+      <circle cx="48" cy="14" r="1.4" fill={color} />
+      <circle cx="14" cy="48" r="1.4" fill={color} />
     </svg>
   );
 }
 
-export function KbachCorner({
-  color = "#A67C2E",
-  className = "w-14 h-14",
+/** Traditional Khmer Kbach Pediment / Prasat Arch Crown */
+export function KhmerPrasatArch({
+  goldColor = "#C99A3C",
+  accentColor = "#7A1C28",
+  className = "w-full max-w-[320px] h-20 mx-auto",
 }: {
-  color?: string;
+  goldColor?: string;
+  accentColor?: string;
   className?: string;
 }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 360 88"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Left & Right Wings */}
+      <path
+        d="M18 76C48 76 68 56 96 42C124 28 150 22 180 8C210 22 236 28 264 42C292 56 312 76 342 76"
+        stroke={goldColor}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M40 76C68 72 86 58 112 46C136 35 156 30 180 18C204 30 224 35 248 46C274 58 292 72 320 76"
+        stroke={accentColor}
+        strokeWidth="1.4"
+        strokeOpacity="0.6"
+        strokeLinecap="round"
+      />
+      {/* Central Kbach Flame Spire */}
+      <path
+        d="M180 4C185 13 192 20 192 28C192 35 186.5 40 180 42C173.5 40 168 35 168 28C168 20 175 13 180 4Z"
+        fill={goldColor}
+        fillOpacity="0.28"
+        stroke={goldColor}
+        strokeWidth="1.8"
+      />
+      {/* Left & Right Flame Curls */}
+      <path
+        d="M150 28C144 22 136 24 134 31C132 37 139 40 143 35"
+        stroke={goldColor}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M210 28C216 22 224 24 226 31C228 37 221 40 217 35"
+        stroke={goldColor}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M114 44C106 38 97 42 96 49C95 55 103 57 107 52"
+        stroke={goldColor}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M246 44C254 38 263 42 264 49C265 55 257 57 253 52"
+        stroke={goldColor}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {/* End Wing Spirals */}
+      <circle cx="20" cy="74" r="3" fill={goldColor} />
+      <circle cx="340" cy="74" r="3" fill={goldColor} />
+      <circle cx="180" cy="26" r="3.5" fill={accentColor} />
+      <circle cx="126" cy="38" r="2" fill={goldColor} />
+      <circle cx="234" cy="38" r="2" fill={goldColor} />
+    </svg>
+  );
+}
+
+/** Ornate Khmer Kbach Divider */
+export function KbachDivider({
+  color = "#B8862D",
+  accentColor = "#7A1C28",
+  className = "w-56 h-7 mx-auto",
+}: {
+  color?: string;
+  accentColor?: string;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 280 34"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
       <path
-        d="M4 4H46C34 4 28 10 28 20C28 12 20 10 14 14C10 20 12 28 20 28C10 28 4 34 4 46V4Z"
+        d="M8 17H98M182 17H272"
         stroke={color}
         strokeWidth="1.4"
         strokeOpacity="0.65"
-        fill={color}
-        fillOpacity="0.08"
       />
-      <circle cx="12" cy="12" r="2" fill={color} fillOpacity="0.75" />
+      {/* Left & Right Kbach Curls */}
+      <path
+        d="M114 17C108 10 100 10 98 17C96 23 103 25 107 20"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M166 17C172 10 180 10 182 17C184 23 177 25 173 20"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      {/* Center Lotus Diamond */}
+      <path
+        d="M140 4C145 10 151 13.5 159 17C151 20.5 145 24 140 30C135 24 129 20.5 121 17C129 13.5 135 10 140 4Z"
+        fill={color}
+        fillOpacity="0.22"
+        stroke={color}
+        strokeWidth="1.5"
+      />
+      <circle cx="140" cy="17" r="3" fill={accentColor} />
+      <circle cx="116" cy="17" r="2" fill={color} />
+      <circle cx="164" cy="17" r="2" fill={color} />
+      <circle cx="24" cy="17" r="1.8" fill={color} fillOpacity="0.7" />
+      <circle cx="256" cy="17" r="1.8" fill={color} fillOpacity="0.7" />
     </svg>
+  );
+}
+
+/** Repeating Khmer Pka Chan Border Strip */
+export function KbachBorderStrip({
+  color = "#C99A3C",
+  bgColor = "#6E1423",
+}: {
+  color?: string;
+  bgColor?: string;
+}) {
+  return (
+    <div
+      className="flex h-5 w-full items-center justify-center overflow-hidden border-y"
+      style={{ backgroundColor: bgColor, borderColor: color }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 400 20" className="h-full w-full" preserveAspectRatio="none">
+        {Array.from({ length: 20 }).map((_, idx) => {
+          const x = idx * 20 + 10;
+          return (
+            <g key={idx}>
+              <path
+                d={`M${x} 2 L${x + 6} 10 L${x} 18 L${x - 6} 10 Z`}
+                fill="none"
+                stroke={color}
+                strokeWidth="1.2"
+                strokeOpacity="0.9"
+              />
+              <circle cx={x} cy={10} r="1.8" fill={color} />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
   );
 }
 
@@ -119,44 +303,59 @@ export function ThemePalette(theme: TemplateThemeId) {
   switch (theme) {
     case "blush-floral-arch":
       return {
-        bgGradient: "from-[#FFF8F8] via-[#FCEEEF] to-[#F7E5E8]",
-        cardBg: "bg-[#FFFDFD]",
-        accent: "#B67378",
-        border: "border-[#EED2D5]",
-        badgeBg: "bg-[#FCEEEF] text-[#9A555B]",
+        bgGradient: "from-[#FFF5F7] via-[#FCE5EA] to-[#F7D7DF]",
+        cardBg: "bg-[#FFFBFD]",
+        accent: "#A83B54",
+        gold: "#C99A3C",
+        royalBg: "#8B2942",
+        royalLight: "#FDF0F3",
+        border: "border-[#E9BAC4]",
+        badgeBg: "bg-[#FCEEEF] text-[#8B2942]",
       };
     case "ivory-lotus-merit":
       return {
-        bgGradient: "from-[#FFFDF7] via-[#FAF3DF] to-[#F4E8C6]",
-        cardBg: "bg-[#FFFDF8]",
-        accent: "#B38424",
-        border: "border-[#E9D7A7]",
-        badgeBg: "bg-[#FBF3DC] text-[#8A6315]",
+        bgGradient: "from-[#FFFDF4] via-[#FBF0D1] to-[#F4DFA9]",
+        cardBg: "bg-[#FFFDF7]",
+        accent: "#9E660E",
+        gold: "#C99322",
+        royalBg: "#855209",
+        royalLight: "#FCF4DF",
+        border: "border-[#E5C883]",
+        badgeBg: "bg-[#FBF3DC] text-[#855209]",
       };
     case "emerald-house":
       return {
-        bgGradient: "from-[#F6FBF8] via-[#E8F4ED] to-[#DAEBE1]",
+        bgGradient: "from-[#F3FBF7] via-[#E1F3E9] to-[#CCE8DA]",
         cardBg: "bg-[#FBFEFC]",
-        accent: "#3B6E5C",
-        border: "border-[#C7E0D3]",
-        badgeBg: "bg-[#E8F4ED] text-[#2B5647]",
+        accent: "#1F5E48",
+        gold: "#C49535",
+        royalBg: "#174B39",
+        royalLight: "#E8F5EE",
+        border: "border-[#B4D9C6]",
+        badgeBg: "bg-[#E8F4ED] text-[#174B39]",
       };
     case "festive-celebration":
       return {
-        bgGradient: "from-[#F6F9FC] via-[#E9F0F8] to-[#DCE6F3]",
+        bgGradient: "from-[#F4F8FD] via-[#E3ECF8] to-[#D1DFF2]",
         cardBg: "bg-[#FCFDFF]",
-        accent: "#2C4E6E",
-        border: "border-[#CBD8EA]",
-        badgeBg: "bg-[#E9F0F8] text-[#223E59]",
+        accent: "#1F426B",
+        gold: "#C99A3C",
+        royalBg: "#183354",
+        royalLight: "#E8F0FA",
+        border: "border-[#BBD0EA]",
+        badgeBg: "bg-[#E9F0F8] text-[#183354]",
       };
     case "khmer-royal-gold":
     default:
       return {
-        bgGradient: "from-[#FDFBF7] via-[#F7EFE0] to-[#EFE1C6]",
-        cardBg: "bg-[#FFFDF9]",
-        accent: "#A67C2E",
-        border: "border-[#E6D5B3]",
-        badgeBg: "bg-[#F6ECDA] text-[#85601D]",
+        bgGradient: "from-[#FFFBF2] via-[#FAECD2] to-[#F2DAB1]",
+        cardBg: "bg-[#FFFDF8]",
+        accent: "#7A1C28",
+        gold: "#C6932E",
+        royalBg: "#6E1423",
+        royalLight: "#FDF4E3",
+        border: "border-[#DFC287]",
+        badgeBg: "bg-[#7A1C28] text-[#FCE9B8]",
       };
   }
 }

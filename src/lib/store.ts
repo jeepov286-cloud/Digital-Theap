@@ -1,16 +1,49 @@
 import fs from "node:fs";
 import path from "node:path";
+import { Redis } from "@upstash/redis";
 import { DatabaseSchema } from "@/types/theap";
 import { SEED_DATABASE } from "./seed";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "db.json");
+const DB_KEY = "digital-theap:database";
+
+const redis =
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+    ? new Redis({
+        url: process.env.UPSTASH_REDIS_REST_URL,
+        token: process.env.UPSTASH_REDIS_REST_TOKEN,
+      })
+    : null;
 
 function cloneSeed(): DatabaseSchema {
   return JSON.parse(JSON.stringify(SEED_DATABASE)) as DatabaseSchema;
 }
 
-export function readDb(): DatabaseSchema {
+export async function readDb(): Promise<DatabaseSchema> {
+  if (redis) {
+    try {
+      const stored = await redis.get<DatabaseSchema>(DB_KEY);
+      if (stored) {
+        const seed = cloneSeed();
+        return {
+          events: stored.events ?? seed.events,
+          guests: stored.guests ?? seed.guests,
+          wishes: stored.wishes ?? seed.wishes,
+          gifts: stored.gifts ?? seed.gifts,
+          templates: stored.templates ?? seed.templates,
+          plans: stored.plans ?? seed.plans,
+          settings: { ...seed.settings, ...(stored.settings ?? {}) },
+        };
+      }
+      const initial = cloneSeed();
+      await redis.set(DB_KEY, initial);
+      return initial;
+    } catch {
+      return cloneSeed();
+    }
+  }
+
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -37,7 +70,11 @@ export function readDb(): DatabaseSchema {
   }
 }
 
-export function writeDb(db: DatabaseSchema): void {
+export async function writeDb(db: DatabaseSchema): Promise<void> {
+  if (redis) {
+    await redis.set(DB_KEY, db);
+    return;
+  }
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }

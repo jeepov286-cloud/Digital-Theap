@@ -13,7 +13,7 @@ export default async function InvitePage({
 }) {
   const { slug } = await params;
   const query = await searchParams;
-  const db = readDb();
+  const db = await readDb();
 
   const event = db.events.find((e) => e.slug === slug);
   if (!event) {

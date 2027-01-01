@@ -4,7 +4,7 @@ import { CurrencyCode, GiftContribution, GiftMethod } from "@/types/theap";
 
 export async function GET(req: NextRequest) {
   const eventSlug = req.nextUrl.searchParams.get("eventSlug");
-  const db = readDb();
+  const db = await readDb();
   const gifts = eventSlug
     ? db.gifts.filter((g) => g.eventSlug === eventSlug)
     : db.gifts;
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const db = readDb();
+    const db = await readDb();
     const gift: GiftContribution = {
       id: uid("gft"),
       eventSlug: body.eventSlug,
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
     db.gifts.unshift(gift);
-    writeDb(db);
+    await writeDb(db);
     return NextResponse.json({ gift }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to record gift" }, { status: 400 });
@@ -53,8 +53,8 @@ export async function DELETE(req: NextRequest) {
   if (!id) {
     return NextResponse.json({ error: "Gift id required" }, { status: 400 });
   }
-  const db = readDb();
+  const db = await readDb();
   db.gifts = db.gifts.filter((g) => g.id !== id);
-  writeDb(db);
+  await writeDb(db);
   return NextResponse.json({ ok: true });
 }

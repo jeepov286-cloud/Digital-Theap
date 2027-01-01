@@ -1,259 +1,64 @@
 {
-  "settings": {
-    "brandName": "E-THEAP STUDIO",
-    "brandKm": "អុី ធៀប ស្ទូឌីយោ",
-    "taglineEn": "Full-Control Cambodian Digital Invitation Platform — crafted with Khmer ceremonial elegance and modern technology.",
-    "taglineKm": "ប្រព័ន្ធធៀបអញ្ជើញឌីជីថលខ្មែរគ្រប់គ្រងពេញលេញ — រួមបញ្ចូលសោភ័ណភាពប្រពៃណីខ្មែរ និងបច្ចេកវិទ្យាទំនើប។",
-    "supportEmail": "info@e-theap.local",
-    "supportPhone": "+855 96 739 9063",
-    "addressEn": "Street 1984, Phnom Penh, Cambodia",
-    "addressKm": "ផ្លូវ ១៩៨៤ រាជធានីភ្នំពេញ កម្ពុជា",
-    "telegramUrl": "https://t.me/",
-    "facebookUrl": "https://facebook.com/",
-    "adminPin": ""
-  },
-  "templates": [
+  "events": [
     {
-      "id": "tpl-t01",
-      "code": "T01",
-      "nameEn": "Royal Khmer Gold",
-      "nameKm": "មាសប្រពៃណីខ្មែរ",
+      "id": "evt-LVSFA38TW",
+      "slug": "narak-lisa",
       "category": "wedding",
+      "templateId": "tpl-t01",
       "theme": "khmer-royal-gold",
       "accentColor": "#A67C2E",
-      "styleTag": "Traditional",
-      "featuresEn": [
-        "Bilingual KM/EN",
-        "Background Music",
-        "Guest Name Banner",
-        "QR Entrance Pass",
-        "KHQR Gift Box",
-        "RSVP & Wishes"
+      "published": true,
+      "titleEn": "Narak & Lisa",
+      "titleKm": "Phana",
+      "monogram": "E & T",
+      "parentsLeftEn": "Host Family Side A",
+      "parentsLeftKm": "គ្រួសារខាងប្រុស / ម្ចាស់កម្មវិធី",
+      "parentsRightEn": "Host Family Side B",
+      "parentsRightKm": "គ្រួសារខាងស្រី",
+      "hostPrimaryEn": "Host One",
+      "hostPrimaryKm": "ម្ចាស់កម្មវិធីទី១",
+      "hostSecondaryEn": "Host Two",
+      "hostSecondaryKm": "ម្ចាស់កម្មវិធីទី២",
+      "greetingEn": "We cordially invite you to join and bless our special celebration.",
+      "greetingKm": "សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសចូលរួមអបអរសាទរក្នុងកម្មវិធីសិរីមង្គលរបស់យើងខ្ញុំ។",
+      "ceremonyNoteEn": "Your presence is our greatest honor.",
+      "ceremonyNoteKm": "វត្តមានរបស់លោកអ្នកគឺជាកិត្តិយសដ៏ឧត្ដុង្គឧត្ដម។",
+      "thankYouEn": "Thank you for celebrating with us!",
+      "thankYouKm": "សូមអរគុណសម្រាប់ការអញ្ជើញចូលរួម!",
+      "eventDateISO": "2027-01-31T12:46:51.183Z",
+      "displayDateEn": "Upcoming Celebration • 5:00 PM",
+      "displayDateKm": "ថ្ងៃខាងមុខ • ម៉ោង ៥:០០ ល្ងាច",
+      "venueNameEn": "Grand Ballroom, Phnom Penh",
+      "venueNameKm": "សាលមហោស្រព រាជធានីភ្នំពេញ",
+      "addressEn": "Phnom Penh, Cambodia",
+      "addressKm": "រាជធានីភ្នំពេញ កម្ពុជា",
+      "mapUrl": "https://maps.google.com/?q=Phnom+Penh",
+      "musicTitle": "Khmer Ceremonial Chimes",
+      "musicUrl": "",
+      "coverImageUrl": "",
+      "galleryImages": [],
+      "videoUrl": "",
+      "khqrBankName": "ABA / Bakong KHQR",
+      "khqrAccountName": "HOST ACCOUNT",
+      "khqrAccountNumber": "000 111 222",
+      "khqrImageUrl": "",
+      "enableRsvp": true,
+      "enableWishes": true,
+      "enableKhqr": true,
+      "enableQrPass": true,
+      "customDomain": "",
+      "schedule": [
+        {
+          "id": "sch-LVSFD4F1G",
+          "timeEn": "05:00 PM",
+          "timeKm": "០៥:០០ ល្ងាច",
+          "titleEn": "Guest Welcome & Reception",
+          "titleKm": "ទទួលបដិសណ្ឋារកិច្ចភ្ញៀវកិត្តិយស"
+        }
       ],
-      "featuresKm": [
-        "២ ភាសា ខ្មែរ/អង់គ្លេស",
-        "ភ្លេងប្រពៃណី",
-        "ឈ្មោះភ្ញៀវផ្ទាល់",
-        "QR ចូលរួម",
-        "ចំណងដៃ KHQR",
-        "RSVP និងសារជូនពរ"
-      ],
-      "previewSlug": "piseth-channary-wedding"
+      "createdAt": "2027-01-01T12:46:51.183Z",
+      "updatedAt": "2027-01-01T12:46:51.183Z"
     },
-    {
-      "id": "tpl-t03",
-      "code": "T03",
-      "nameEn": "Blush Floral Pavilion",
-      "nameKm": "ផ្កាឈូកសម័យទំនើប",
-      "category": "wedding",
-      "theme": "blush-floral-arch",
-      "accentColor": "#B67378",
-      "styleTag": "Modern",
-      "featuresEn": [
-        "Save the Date Countdown",
-        "Interactive Schedule",
-        "Photo Gallery Lightbox",
-        "Google Maps Pin",
-        "KHQR Payment",
-        "Custom Domain Ready"
-      ],
-      "featuresKm": [
-        "រាប់ថយក្រោយថ្ងៃមង្គល",
-        "តារាងកម្មវិធីពិធី",
-        "កម្រងរូបភាព",
-        "ផែនទី Google Maps",
-        "ប្រព័ន្ធ KHQR",
-        "គាំទ្រ Domain ផ្ទាល់ខ្លួន"
-      ],
-      "previewSlug": "dara-sophia-modern"
-    },
-    {
-      "id": "tpl-t04",
-      "code": "T04",
-      "nameEn": "Ivory Lotus Merit",
-      "nameKm": "ផ្កាឈូកបុណ្យបច្ច័យបួន",
-      "category": "merit",
-      "theme": "ivory-lotus-merit",
-      "accentColor": "#B38424",
-      "styleTag": "Royal",
-      "featuresEn": [
-        "Monk Chanting Schedule",
-        "Four Requisites Dedications",
-        "Family Tree Host List",
-        "Merit Contribution Tracker",
-        "Bilingual Invitation",
-        "Venue Navigation"
-      ],
-      "featuresKm": [
-        "កម្មវិធីសូត្រមន្ត",
-        "សទ្ធាជ្រះថ្លាបច្ច័យបួន",
-        "ឈ្មោះម្ចាស់ដើមបុណ្យ",
-        "កត់ត្រាបច្ច័យចូលរួម",
-        "ភាសាខ្មែរ និងអង់គ្លេស",
-        "ផែនទីវត្ត / គេហដ្ឋាន"
-      ],
-      "previewSlug": "sokha-family-merit"
-    },
-    {
-      "id": "tpl-t05",
-      "code": "T05",
-      "nameEn": "Emerald Prosperity",
-      "nameKm": "បៃតងមរកតសិរីមង្គល",
-      "category": "housewarming",
-      "theme": "emerald-house",
-      "accentColor": "#3B6E5C",
-      "styleTag": "Minimal",
-      "featuresEn": [
-        "House-Warming Blessings",
-        "Instant Map Pin",
-        "RSVP Headcount",
-        "KHQR Blessing Box",
-        "QR Check-in",
-        "Post-Event CSV"
-      ],
-      "featuresKm": [
-        "សិរីមង្គលឡើងផ្ទះ",
-        "ផែនទីទីតាំង",
-        "កក់ចំនួនភ្ញៀវ",
-        "ចំណងដៃ KHQR",
-        "ស្កេន QR",
-        "របាយការណ៍ CSV"
-      ],
-      "previewSlug": "vannak-new-home"
-    },
-    {
-      "id": "tpl-t06",
-      "code": "T06",
-      "nameEn": "Grand Celebration",
-      "nameKm": "ពិធីសម្ពោធ និងខួបកំណើត",
-      "category": "grand-opening",
-      "theme": "festive-celebration",
-      "accentColor": "#2C4E6E",
-      "styleTag": "Modern",
-      "featuresEn": [
-        "VIP Guest Badges",
-        "Ribbon Cutting Agenda",
-        "Brand Logo Crest",
-        "VIP QR Check-in",
-        "Partner Showcase",
-        "Live Wishes Wall"
-      ],
-      "featuresKm": [
-        "លិខិតអញ្ជើញ VIP",
-        "កម្មវិធីកាត់ខ្សែបូ",
-        "ឡូហ្គោក្រុមហ៊ុន",
-        "ស្កេន QR ភ្ញៀវ VIP",
-        "កម្រងរូបភាពហាង",
-        "សារអបអរសាទរ"
-      ],
-      "previewSlug": "aura-coffee-opening"
-    }
-  ],
-  "plans": [
-    {
-      "id": "plan-merit-std",
-      "category": "merit",
-      "nameEn": "Standard Merit Plan",
-      "nameKm": "កញ្ចប់ស្តង់ដារបុណ្យ",
-      "priceUsd": 30,
-      "popular": true,
-      "descriptionEn": "One-time payment • Lifetime link • Full Khmer ceremonial layout",
-      "descriptionKm": "បង់ប្រាក់ម្ដង • តំណភ្ជាប់អចិន្ត្រៃយ៍ • រចនាបថបុណ្យប្រពៃណី",
-      "guestLimit": 1000,
-      "photoLimit": 50,
-      "videoLimit": 1,
-      "languagesCount": 3,
-      "featuresEn": [
-        "Up to 1,000 Guests & QR Passes",
-        "50 Gallery Photos",
-        "KHQR Merit Contribution Log",
-        "Bilingual Khmer & English"
-      ],
-      "featuresKm": [
-        "ភ្ញៀវរហូតដល់ ១,០០០ នាក់ និង QR",
-        "រូបភាព ៥០ សន្លឹក",
-        "កត់ត្រាបច្ច័យ KHQR",
-        "ភាសាខ្មែរ និងអង់គ្លេស"
-      ]
-    },
-    {
-      "id": "plan-wedding-basic",
-      "category": "wedding",
-      "nameEn": "Basic Wedding Plan",
-      "nameKm": "កញ្ចប់មង្គលការ Basic",
-      "priceUsd": 50,
-      "descriptionEn": "One-time payment • 12 months hosting • Essential features",
-      "descriptionKm": "បង់ប្រាក់ម្ដង • រក្សាទុក ១២ ខែ • មុខងារសំខាន់ៗគ្រប់គ្រាន់",
-      "guestLimit": 1000,
-      "photoLimit": 15,
-      "videoLimit": 1,
-      "languagesCount": 1,
-      "featuresEn": [
-        "Up to 1,000 Guests",
-        "15 Gallery Photos + 1 Video",
-        "Online RSVP & Wishes Wall",
-        "Google Maps Location"
-      ],
-      "featuresKm": [
-        "ភ្ញៀវរហូតដល់ ១,០០០ នាក់",
-        "រូបភាព ១៥ សន្លឹក + វីដេអូ ១",
-        "បញ្ជាក់ការចូលរួម និងជូនពរ",
-        "ផែនទី Google Maps"
-      ]
-    },
-    {
-      "id": "plan-wedding-std",
-      "category": "wedding",
-      "nameEn": "Standard Wedding Plan",
-      "nameKm": "កញ្ចប់មង្គលការ Standard",
-      "priceUsd": 75,
-      "popular": true,
-      "descriptionEn": "Most popular • Bilingual KM/EN + KHQR + QR Check-in",
-      "descriptionKm": "ពេញនិយមបំផុត • ២ ភាសា + KHQR + ស្កេន QR ចូលរួម",
-      "guestLimit": 1000,
-      "photoLimit": 30,
-      "videoLimit": 1,
-      "languagesCount": 2,
-      "featuresEn": [
-        "Bilingual Khmer & English",
-        "30 Gallery Photos + Music",
-        "Guest QR Check-In Passes",
-        "KHQR Gift Tracker & CSV Export"
-      ],
-      "featuresKm": [
-        "២ ភាសា ខ្មែរ និងអង់គ្លេស",
-        "រូបភាព ៣០ សន្លឹក + ភ្លេង",
-        "QR Code ចូលរួមសម្រាប់ភ្ញៀវ",
-        "កត់ត្រាចំណងដៃ KHQR និង CSV"
-      ]
-    },
-    {
-      "id": "plan-wedding-premium",
-      "category": "wedding",
-      "nameEn": "Full-Control Self-Hosted",
-      "nameKm": "កញ្ចប់ម្ចាស់កម្មសិទ្ធិ Full-Control",
-      "priceUsd": 350,
-      "descriptionEn": "Unlimited events • Custom domain • 100% source code control",
-      "descriptionKm": "បង្កើតកម្មវិធីគ្មានដែនកំណត់ • Domain ផ្ទាល់ខ្លួន • គ្រប់គ្រងកូដ ១០០%",
-      "guestLimit": 10000,
-      "photoLimit": 100,
-      "videoLimit": 5,
-      "languagesCount": 3,
-      "featuresEn": [
-        "Unlimited Events & Templates",
-        "Custom Domain & Branding",
-        "Full Guest & Gift Database",
-        "100% Source Code Ownership"
-      ],
-      "featuresKm": [
-        "បង្កើតធៀបគ្មានដែនកំណត់",
-        "ដាក់ឈ្មោះវេបសាយផ្ទាល់ខ្លួន",
-        "គ្រប់គ្រងទិន្នន័យភ្ញៀវ និងចំណងដៃ",
-        "កម្មសិទ្ធិកូដប្រភពពេញលេញ"
-      ]
-    }
-  ],
-  "events": [
     {
       "id": "evt-1",
       "slug": "piseth-channary-wedding",
@@ -761,5 +566,337 @@
       "note": "ចំណងដៃផ្ទាល់ដៃ",
       "createdAt": "2026-12-09T11:00:00Z"
     }
-  ]
+  ],
+  "templates": [
+    {
+      "id": "tpl-t01",
+      "code": "T01",
+      "nameEn": "Royal Khmer Gold",
+      "nameKm": "មាសប្រពៃណីខ្មែរ",
+      "category": "wedding",
+      "theme": "khmer-royal-gold",
+      "accentColor": "#A67C2E",
+      "styleTag": "Traditional",
+      "featuresEn": [
+        "Bilingual KM/EN",
+        "Background Music",
+        "Guest Name Banner",
+        "QR Entrance Pass",
+        "KHQR Gift Box",
+        "RSVP & Wishes"
+      ],
+      "featuresKm": [
+        "២ ភាសា ខ្មែរ/អង់គ្លេស",
+        "ភ្លេងប្រពៃណី",
+        "ឈ្មោះភ្ញៀវផ្ទាល់",
+        "QR ចូលរួម",
+        "ចំណងដៃ KHQR",
+        "RSVP និងសារជូនពរ"
+      ],
+      "previewSlug": "piseth-channary-wedding"
+    },
+    {
+      "id": "tpl-t03",
+      "code": "T03",
+      "nameEn": "Blush Floral Pavilion",
+      "nameKm": "ផ្កាឈូកសម័យទំនើប",
+      "category": "wedding",
+      "theme": "blush-floral-arch",
+      "accentColor": "#B67378",
+      "styleTag": "Modern",
+      "featuresEn": [
+        "Save the Date Countdown",
+        "Interactive Schedule",
+        "Photo Gallery Lightbox",
+        "Google Maps Pin",
+        "KHQR Payment",
+        "Custom Domain Ready"
+      ],
+      "featuresKm": [
+        "រាប់ថយក្រោយថ្ងៃមង្គល",
+        "តារាងកម្មវិធីពិធី",
+        "កម្រងរូបភាព",
+        "ផែនទី Google Maps",
+        "ប្រព័ន្ធ KHQR",
+        "គាំទ្រ Domain ផ្ទាល់ខ្លួន"
+      ],
+      "previewSlug": "dara-sophia-modern"
+    },
+    {
+      "id": "tpl-t04",
+      "code": "T04",
+      "nameEn": "Ivory Lotus Merit",
+      "nameKm": "ផ្កាឈូកបុណ្យបច្ច័យបួន",
+      "category": "merit",
+      "theme": "ivory-lotus-merit",
+      "accentColor": "#B38424",
+      "styleTag": "Royal",
+      "featuresEn": [
+        "Monk Chanting Schedule",
+        "Four Requisites Dedications",
+        "Family Tree Host List",
+        "Merit Contribution Tracker",
+        "Bilingual Invitation",
+        "Venue Navigation"
+      ],
+      "featuresKm": [
+        "កម្មវិធីសូត្រមន្ត",
+        "សទ្ធាជ្រះថ្លាបច្ច័យបួន",
+        "ឈ្មោះម្ចាស់ដើមបុណ្យ",
+        "កត់ត្រាបច្ច័យចូលរួម",
+        "ភាសាខ្មែរ និងអង់គ្លេស",
+        "ផែនទីវត្ត / គេហដ្ឋាន"
+      ],
+      "previewSlug": "sokha-family-merit"
+    },
+    {
+      "id": "tpl-t05",
+      "code": "T05",
+      "nameEn": "Emerald Prosperity",
+      "nameKm": "បៃតងមរកតសិរីមង្គល",
+      "category": "housewarming",
+      "theme": "emerald-house",
+      "accentColor": "#3B6E5C",
+      "styleTag": "Minimal",
+      "featuresEn": [
+        "House-Warming Blessings",
+        "Instant Map Pin",
+        "RSVP Headcount",
+        "KHQR Blessing Box",
+        "QR Check-in",
+        "Post-Event CSV"
+      ],
+      "featuresKm": [
+        "សិរីមង្គលឡើងផ្ទះ",
+        "ផែនទីទីតាំង",
+        "កក់ចំនួនភ្ញៀវ",
+        "ចំណងដៃ KHQR",
+        "ស្កេន QR",
+        "របាយការណ៍ CSV"
+      ],
+      "previewSlug": "vannak-new-home"
+    },
+    {
+      "id": "tpl-t06",
+      "code": "T06",
+      "nameEn": "Grand Celebration",
+      "nameKm": "ពិធីសម្ពោធ និងខួបកំណើត",
+      "category": "grand-opening",
+      "theme": "festive-celebration",
+      "accentColor": "#2C4E6E",
+      "styleTag": "Modern",
+      "featuresEn": [
+        "VIP Guest Badges",
+        "Ribbon Cutting Agenda",
+        "Brand Logo Crest",
+        "VIP QR Check-in",
+        "Partner Showcase",
+        "Live Wishes Wall"
+      ],
+      "featuresKm": [
+        "លិខិតអញ្ជើញ VIP",
+        "កម្មវិធីកាត់ខ្សែបូ",
+        "ឡូហ្គោក្រុមហ៊ុន",
+        "ស្កេន QR ភ្ញៀវ VIP",
+        "កម្រងរូបភាពហាង",
+        "សារអបអរសាទរ"
+      ],
+      "previewSlug": "aura-coffee-opening"
+    },
+    {
+      "id": "tpl-t07",
+      "code": "T07",
+      "nameEn": "Black Gold Royal",
+      "nameKm": "រាជសិរីមាសខ្មៅ",
+      "category": "wedding",
+      "theme": "khmer-royal-gold",
+      "accentColor": "#C4A46B",
+      "styleTag": "Premium",
+      "featuresEn": ["Luxury Full-Screen Cover", "Animated Gold Motifs", "Private Guest Links", "Premium Gallery", "KHQR Gift Box", "VIP QR Pass"],
+      "featuresKm": ["គម្របពេញអេក្រង់សុភាព", "លំនាំមាសចលនា", "តំណភ្ញៀវឯកជន", "កម្រងរូបភាពពិសេស", "KHQR ចំណងដៃ", "QR ភ្ញៀវ VIP"],
+      "previewSlug": "piseth-channary-wedding"
+    },
+    {
+      "id": "tpl-t08",
+      "code": "T08",
+      "nameEn": "Rose Gold Romance",
+      "nameKm": "ផ្កាឈូកមាសរ៉ូស",
+      "category": "engagement",
+      "theme": "blush-floral-arch",
+      "accentColor": "#B9827D",
+      "styleTag": "Premium",
+      "featuresEn": ["Romantic Reveal", "Couple Photo Story", "Countdown Timer", "Custom Blessing Card", "Wishes Wall", "Google Maps"],
+      "featuresKm": ["ការបង្ហាញមនោសញ្ចេតនា", "រឿងរ៉ាវគូស្នេហ៍", "រាប់ថយក្រោយ", "កាតសិរីមង្គល", "សារប្រាថ្នា", "ផែនទី Google"],
+      "previewSlug": "dara-sophia-modern"
+    },
+    {
+      "id": "tpl-t09",
+      "code": "T09",
+      "nameEn": "Midnight Celebration",
+      "nameKm": "ពិធីអបអរសាទរមេឃយប់",
+      "category": "birthday",
+      "theme": "festive-celebration",
+      "accentColor": "#7768AE",
+      "styleTag": "Modern",
+      "featuresEn": ["Birthday Countdown", "Confetti Opening", "Photo Moments", "Gift Wishes", "Music Player", "RSVP Check-in"],
+      "featuresKm": ["រាប់ថយក្រោយខួប", "បើកកម្មវិធីពណ៌លំអ", "គ្រារូបភាព", "ចំណងដៃ និងពរ", "ភ្លេង", "RSVP និងស្កេន QR"],
+      "previewSlug": "aura-coffee-opening"
+    },
+    {
+      "id": "tpl-t10",
+      "code": "T10",
+      "nameEn": "Golden Lotus Blessing",
+      "nameKm": "ផ្កាឈូកមាសអនុមោទនា",
+      "category": "wrist-tying",
+      "theme": "ivory-lotus-merit",
+      "accentColor": "#9A7041",
+      "styleTag": "Royal",
+      "featuresEn": ["Traditional Blessing Scene", "Elder Host Names", "Ceremony Timeline", "Family Photos", "Bilingual Text", "Map Navigation"],
+      "featuresKm": ["ទិដ្ឋភាពពិធីប្រពៃណី", "ឈ្មោះព្រឹទ្ធាចារ្យ", "កម្មវិធីពិធី", "រូបគ្រួសារ", "ពាក្យខ្មែរ និងអង់គ្លេស", "ផែនទី"],
+      "previewSlug": "sokha-family-merit"
+    },
+    {
+      "id": "tpl-t11",
+      "code": "T11",
+      "nameEn": "Sage Garden House",
+      "nameKm": "បណ្ដាក់សួនសិរីផ្ទះ",
+      "category": "housewarming",
+      "theme": "emerald-house",
+      "accentColor": "#78916F",
+      "styleTag": "Minimal",
+      "featuresEn": ["Soft Botanical Cover", "Family Welcome", "House Tour Gallery", "Blessing Wishes", "KHQR Box", "Venue Directions"],
+      "featuresKm": ["គម្របស្លឹកនិងផ្កាថ្លៃ", "ស្វាគមន៍គ្រួសារ", "កម្រងរូបផ្ទះ", "សារអនុមោទនា", "កន្លែង KHQR", "មគ្គុទ្ទេសផ្លូវ"],
+      "previewSlug": "vannak-new-home"
+    },
+    {
+      "id": "tpl-t12",
+      "code": "T12",
+      "nameEn": "Executive Grand Opening",
+      "nameKm": "សម្ពោធសហគ្រាសអគ្គិសនី",
+      "category": "grand-opening",
+      "theme": "festive-celebration",
+      "accentColor": "#1F6F78",
+      "styleTag": "Premium",
+      "featuresEn": ["Brand Showcase", "VIP Guest Portal", "Ribbon Cutting Schedule", "Partner Gallery", "Live Wishes", "Executive QR Pass"],
+      "featuresKm": ["បង្ហាញម៉ាកសម្គាល់", "វិបផតថល VIP", "កម្មវិធីកាត់ខ្សែបូ", "កម្រងដៃគូសម្ព័ន្ធ", "សារផ្ទាល់", "QR ផ្លូវការ"],
+      "previewSlug": "aura-coffee-opening"
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-merit-std",
+      "category": "merit",
+      "nameEn": "Standard Merit Plan",
+      "nameKm": "កញ្ចប់ស្តង់ដារបុណ្យ",
+      "priceUsd": 30,
+      "popular": true,
+      "descriptionEn": "One-time payment • Lifetime link • Full Khmer ceremonial layout",
+      "descriptionKm": "បង់ប្រាក់ម្ដង • តំណភ្ជាប់អចិន្ត្រៃយ៍ • រចនាបថបុណ្យប្រពៃណី",
+      "guestLimit": 1000,
+      "photoLimit": 50,
+      "videoLimit": 1,
+      "languagesCount": 3,
+      "featuresEn": [
+        "Up to 1,000 Guests & QR Passes",
+        "50 Gallery Photos",
+        "KHQR Merit Contribution Log",
+        "Bilingual Khmer & English"
+      ],
+      "featuresKm": [
+        "ភ្ញៀវរហូតដល់ ១,០០០ នាក់ និង QR",
+        "រូបភាព ៥០ សន្លឹក",
+        "កត់ត្រាបច្ច័យ KHQR",
+        "ភាសាខ្មែរ និងអង់គ្លេស"
+      ]
+    },
+    {
+      "id": "plan-wedding-basic",
+      "category": "wedding",
+      "nameEn": "Basic Wedding Plan",
+      "nameKm": "កញ្ចប់មង្គលការ Basic",
+      "priceUsd": 50,
+      "descriptionEn": "One-time payment • 12 months hosting • Essential features",
+      "descriptionKm": "បង់ប្រាក់ម្ដង • រក្សាទុក ១២ ខែ • មុខងារសំខាន់ៗគ្រប់គ្រាន់",
+      "guestLimit": 1000,
+      "photoLimit": 15,
+      "videoLimit": 1,
+      "languagesCount": 1,
+      "featuresEn": [
+        "Up to 1,000 Guests",
+        "15 Gallery Photos + 1 Video",
+        "Online RSVP & Wishes Wall",
+        "Google Maps Location"
+      ],
+      "featuresKm": [
+        "ភ្ញៀវរហូតដល់ ១,០០០ នាក់",
+        "រូបភាព ១៥ សន្លឹក + វីដេអូ ១",
+        "បញ្ជាក់ការចូលរួម និងជូនពរ",
+        "ផែនទី Google Maps"
+      ]
+    },
+    {
+      "id": "plan-wedding-std",
+      "category": "wedding",
+      "nameEn": "Standard Wedding Plan",
+      "nameKm": "កញ្ចប់មង្គលការ Standard",
+      "priceUsd": 75,
+      "popular": true,
+      "descriptionEn": "Most popular • Bilingual KM/EN + KHQR + QR Check-in",
+      "descriptionKm": "ពេញនិយមបំផុត • ២ ភាសា + KHQR + ស្កេន QR ចូលរួម",
+      "guestLimit": 1000,
+      "photoLimit": 30,
+      "videoLimit": 1,
+      "languagesCount": 2,
+      "featuresEn": [
+        "Bilingual Khmer & English",
+        "30 Gallery Photos + Music",
+        "Guest QR Check-In Passes",
+        "KHQR Gift Tracker & CSV Export"
+      ],
+      "featuresKm": [
+        "២ ភាសា ខ្មែរ និងអង់គ្លេស",
+        "រូបភាព ៣០ សន្លឹក + ភ្លេង",
+        "QR Code ចូលរួមសម្រាប់ភ្ញៀវ",
+        "កត់ត្រាចំណងដៃ KHQR និង CSV"
+      ]
+    },
+    {
+      "id": "plan-wedding-premium",
+      "category": "wedding",
+      "nameEn": "Full-Control Self-Hosted",
+      "nameKm": "កញ្ចប់ម្ចាស់កម្មសិទ្ធិ Full-Control",
+      "priceUsd": 350,
+      "descriptionEn": "Unlimited events • Custom domain • 100% source code control",
+      "descriptionKm": "បង្កើតកម្មវិធីគ្មានដែនកំណត់ • Domain ផ្ទាល់ខ្លួន • គ្រប់គ្រងកូដ ១០០%",
+      "guestLimit": 10000,
+      "photoLimit": 100,
+      "videoLimit": 5,
+      "languagesCount": 3,
+      "featuresEn": [
+        "Unlimited Events & Templates",
+        "Custom Domain & Branding",
+        "Full Guest & Gift Database",
+        "100% Source Code Ownership"
+      ],
+      "featuresKm": [
+        "បង្កើតធៀបគ្មានដែនកំណត់",
+        "ដាក់ឈ្មោះវេបសាយផ្ទាល់ខ្លួន",
+        "គ្រប់គ្រងទិន្នន័យភ្ញៀវ និងចំណងដៃ",
+        "កម្មសិទ្ធិកូដប្រភពពេញលេញ"
+      ]
+    }
+  ],
+  "settings": {
+    "brandName": "E-THEAP STUDIO",
+    "brandKm": "អុី ធៀប ស្ទូឌីយោ",
+    "taglineEn": "Full-Control Cambodian Digital Invitation Platform — crafted with Khmer ceremonial elegance and modern technology.",
+    "taglineKm": "ប្រព័ន្ធធៀបអញ្ជើញឌីជីថលខ្មែរគ្រប់គ្រងពេញលេញ — រួមបញ្ចូលសោភ័ណភាពប្រពៃណីខ្មែរ និងបច្ចេកវិទ្យាទំនើប។",
+    "supportEmail": "info@e-theap.local",
+    "supportPhone": "+855 96 739 9063",
+    "addressEn": "Street 1984, Phnom Penh, Cambodia",
+    "addressKm": "ផ្លូវ ១៩៨៤ រាជធានីភ្នំពេញ កម្ពុជា",
+    "telegramUrl": "https://t.me/",
+    "facebookUrl": "https://facebook.com/",
+    "adminPin": ""
+  }
 }

@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
       undo?: boolean;
     };
 
-    const db = readDb();
+    const db = await readDb();
     const guest = db.guests.find((g) => {
       if (body.eventSlug && g.eventSlug !== body.eventSlug) return false;
       if (body.guestId && g.id === body.guestId) return true;
